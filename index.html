@@ -3860,11 +3860,14 @@ dialog.modal[open] .modal__card {
         <svg aria-hidden="true" focusable="false"><use href="#icon-star"/></svg>
         <span>点亮这个夜晚</span>
       </button>
-      <p class="entry__note">轻触按钮，推开一扇通往圣诞夜的门<br>建议打开声音 · 今晚有一段音乐</p>
+      <p class="entry__note">轻触按钮，推开一扇通往圣诞夜的门<br>建议打开声音 · 今晚有一首生日快乐歌</p>
     </div>
   </section>
 
   <canvas class="canvas-front" id="frontCanvas" aria-hidden="true"></canvas>
+
+  <!-- Classic "Happy Birthday to You" piano rendition. Public domain, via Wikimedia Commons. -->
+  <audio id="birthdayMusic" src="assets/happy-birthday.mp3" preload="auto" loop></audio>
 
   <dialog class="modal letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
     <article class="modal__card modal__card--paper letter">
@@ -4501,34 +4504,20 @@ dialog.modal[open] .modal__card {
   })();
 
   /* ------------------------------------------------------------------------
-     A tiny music box: "Jingle Bells" into "Happy Birthday", all synthesized
+     Little bell sounds for interactions (Web Audio). The music itself is a
+     real recording of "Happy Birthday to You" in #birthdayMusic.
      ------------------------------------------------------------------------ */
 
   const audio = (() => {
     const AC = window.AudioContext || window.webkitAudioContext;
     const supported = Boolean(AC);
-    const BEAT = 0.64;
     const SEMITONES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
     let ctx = null;
     let master = null;
-    let musicBus = null;
     let fxBus = null;
     let delay = null;
-    let delayWet = null;
     let enabled = false;
-    let events = [];
-    let totalSeconds = 0;
-    let eventIndex = 0;
-    let nextTime = 0;
-    let timer = 0;
-
-    const CHORDS = {
-      C: ['C4', 'E4', 'G4'],
-      F: ['F3', 'A3', 'C4'],
-      G: ['G3', 'B3', 'D4'],
-    };
-    const BASS = { C: 'C3', F: 'F3', G: 'G3' };
 
     function frequencyOf(note) {
       const match = /^([A-G])([#b]?)(-?\d)$/.exec(note);
@@ -4540,121 +4529,44 @@ dialog.modal[open] .modal__card {
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    function buildPiece() {
-      const lead = [];
-      const accompaniment = [];
-
-      function addLead(startBeat, notes) {
-        let t = startBeat;
-        for (const [note, beats] of notes) {
-          if (note) lead.push({ t, note, beats });
-          t += beats;
-        }
-        return t;
-      }
-
-      function addAccompaniment(startBeat, chordName, durationBeats) {
-        accompaniment.push({ t: startBeat, chord: CHORDS[chordName], bass: BASS[chordName], beats: durationBeats });
-      }
-
-      const jingle = [
-        ['E4', 1], ['E4', 1], ['E4', 2],
-        ['E4', 1], ['E4', 1], ['E4', 2],
-        ['E4', 1], ['G4', 1], ['C4', 1], ['D4', 1],
-        ['E4', 4],
-        ['F4', 1], ['F4', 1], ['F4', 1], ['F4', 1],
-        ['F4', 1], ['E4', 1], ['E4', 1], ['E4', 1],
-        ['E4', 1], ['D4', 1], ['D4', 1], ['E4', 1],
-        ['D4', 2], ['G4', 2],
-        ['E4', 1], ['E4', 1], ['E4', 2],
-        ['E4', 1], ['E4', 1], ['E4', 2],
-        ['E4', 1], ['G4', 1], ['C4', 1], ['D4', 1],
-        ['E4', 4],
-        ['F4', 1], ['F4', 1], ['F4', 1], ['F4', 1],
-        ['F4', 1], ['E4', 1], ['E4', 1], ['E4', 1],
-        ['G4', 1], ['G4', 1], ['F4', 1], ['D4', 1],
-        ['C4', 4],
-      ];
-
-      addLead(0, jingle);
-
-      // Sixteen bars of Jingle Bells: a soft chord and bass on beats 1 and 3.
-      const jingleChords = ['C', 'C', 'C', 'C', 'F', 'C', 'G', 'G', 'C', 'C', 'C', 'C', 'F', 'C', 'G', 'C'];
-      jingleChords.forEach((chordName, bar) => {
-        addAccompaniment(bar * 4, chordName, 1.6);
-        addAccompaniment(bar * 4 + 2, chordName, 1.4);
-      });
-
-      // "Happy Birthday to You" in C major, starting after a little rest.
-      const birthdayStart = 68;
-      const birthday = [
-        ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
-        ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
-        ['G4', 0.75], ['G4', 0.25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
-        ['F5', 0.75], ['F5', 0.25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2],
-      ];
-      addLead(birthdayStart, birthday);
-
-      const birthdayChords = [
-        [birthdayStart, 6, 'C'],
-        [birthdayStart + 6, 6, 'G'],
-        [birthdayStart + 12, 5, 'C'],
-        [birthdayStart + 17, 2, 'F'],
-        [birthdayStart + 19, 2, 'C'],
-        [birthdayStart + 21, 1, 'G'],
-        [birthdayStart + 22, 4, 'C'],
-      ];
-      birthdayChords.forEach(([start, beats, chordName]) => {
-        addAccompaniment(start, chordName, beats);
-      });
-
-      const nextEvents = [];
-      lead.forEach((note) => {
-        nextEvents.push({ time: note.t * BEAT, type: 'lead', note: note.note, duration: note.beats * BEAT });
-      });
-      accompaniment.forEach((item) => {
-        nextEvents.push({ time: item.t * BEAT, type: 'accompaniment', chord: item.chord, bass: item.bass, duration: item.beats * BEAT });
-      });
-      events = nextEvents.sort((a, b) => a.time - b.time);
-      totalSeconds = 98 * BEAT;
-    }
-
     function init() {
       ctx = new AC();
       master = ctx.createGain();
       master.gain.value = 0.0001;
       master.connect(ctx.destination);
 
-      musicBus = ctx.createGain();
-      musicBus.gain.value = 1;
-      musicBus.connect(master);
-
       fxBus = ctx.createGain();
       fxBus.gain.value = 0.9;
       fxBus.connect(master);
 
       delay = ctx.createDelay(1.2);
-      delay.delayTime.value = 0.31;
+      delay.delayTime.value = 0.29;
       const feedback = ctx.createGain();
-      feedback.gain.value = 0.24;
+      feedback.gain.value = 0.22;
       delay.connect(feedback);
       feedback.connect(delay);
-      delayWet = ctx.createGain();
-      delayWet.gain.value = 0.2;
-      delay.connect(delayWet);
-      delayWet.connect(master);
-
-      buildPiece();
+      const wet = ctx.createGain();
+      wet.gain.value = 0.2;
+      delay.connect(wet);
+      wet.connect(master);
     }
 
-    function clearTimer() {
-      if (timer) {
-        window.clearInterval(timer);
-        timer = 0;
+    function setEnabled(on) {
+      if (!supported) return false;
+      enabled = Boolean(on);
+      if (enabled) {
+        if (!ctx) init();
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.15);
+      } else if (ctx) {
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.06);
       }
+      return true;
     }
 
-    function playLead(note, when, duration, gain = 0.12, bus = musicBus) {
+    function playLead(note, when, duration, gain = 0.08) {
       if (!ctx) return;
       const frequency = frequencyOf(note);
       const end = when + Math.max(0.5, duration * 1.55);
@@ -4676,108 +4588,13 @@ dialog.modal[open] .modal__card {
       fundamental.connect(envelope);
       overtone.connect(overtoneGain);
       overtoneGain.connect(envelope);
-      envelope.connect(bus);
+      envelope.connect(fxBus);
       envelope.connect(delay);
 
       fundamental.start(when);
       overtone.start(when);
       fundamental.stop(end + 0.08);
       overtone.stop(end + 0.08);
-    }
-
-    function playAccompaniment(chord, bass, when, duration) {
-      if (!ctx) return;
-      const end = when + Math.max(0.7, duration + 0.55);
-
-      const chordGain = ctx.createGain();
-      chordGain.gain.setValueAtTime(0.0001, when);
-      chordGain.gain.exponentialRampToValueAtTime(0.017, when + 0.16);
-      chordGain.gain.exponentialRampToValueAtTime(0.0001, end);
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1150, when);
-      filter.connect(chordGain);
-      chordGain.connect(musicBus);
-
-      chord.forEach((note) => {
-        const osc = ctx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(frequencyOf(note), when);
-        osc.connect(filter);
-        osc.start(when);
-        osc.stop(end + 0.08);
-      });
-
-      const bassGain = ctx.createGain();
-      const bassEnd = when + Math.min(2.1, Math.max(0.9, duration * 0.95));
-      bassGain.gain.setValueAtTime(0.0001, when);
-      bassGain.gain.exponentialRampToValueAtTime(0.05, when + 0.04);
-      bassGain.gain.exponentialRampToValueAtTime(0.0001, bassEnd);
-      const bassOsc = ctx.createOscillator();
-      bassOsc.type = 'sine';
-      bassOsc.frequency.setValueAtTime(frequencyOf(bass), when);
-      bassOsc.connect(bassGain);
-      bassGain.connect(musicBus);
-      bassOsc.start(when);
-      bassOsc.stop(bassEnd + 0.08);
-    }
-
-    function playEvent(event, when) {
-      if (event.type === 'lead') {
-        let gain = 0.12;
-        if (Math.abs(event.time - 68 * BEAT) < 0.05) gain = 0.13;
-        playLead(event.note, when, event.duration, gain);
-      } else {
-        playAccompaniment(event.chord, event.bass, when, event.duration);
-      }
-    }
-
-    function schedule() {
-      if (!ctx || !enabled) return;
-      const now = ctx.currentTime;
-      if (nextTime < now - 0.6) {
-        nextTime = now + 0.12;
-        eventIndex = 0;
-      }
-      while (eventIndex < events.length && nextTime + events[eventIndex].time < now + 0.4) {
-        const when = nextTime + events[eventIndex].time;
-        if (when >= now - 0.04) playEvent(events[eventIndex], when);
-        eventIndex += 1;
-      }
-      if (eventIndex >= events.length) {
-        eventIndex = 0;
-        nextTime += totalSeconds;
-        if (nextTime < now - 0.3) nextTime = now + 0.12;
-      }
-    }
-
-    function startMusic() {
-      if (!ctx || !enabled) return;
-      clearTimer();
-      eventIndex = 0;
-      nextTime = ctx.currentTime + 0.16;
-      schedule();
-      timer = window.setInterval(schedule, 120);
-    }
-
-    function setEnabled(on) {
-      if (!supported) return false;
-      enabled = Boolean(on);
-      if (enabled) {
-        if (!ctx) init();
-        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.2);
-        startMusic();
-      } else {
-        clearTimer();
-        if (ctx) {
-          master.gain.cancelScheduledValues(ctx.currentTime);
-          master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.06);
-        }
-      }
-      return true;
     }
 
     function playNoise(when, duration, peakGain) {
@@ -4811,54 +4628,158 @@ dialog.modal[open] .modal__card {
       const now = ctx.currentTime + 0.02;
       if (kind === 'gift') {
         [['E6', 0, 0.45], ['G6', 0.09, 0.55], ['C7', 0.18, 0.85]].forEach(([note, offset, duration]) => {
-          playLead(note, now + offset, duration, 0.065, fxBus);
+          playLead(note, now + offset, duration, 0.065);
         });
       } else if (kind === 'sparkle') {
         [['C6', 0, 0.35], ['E6', 0.07, 0.35], ['G6', 0.14, 0.45], ['C7', 0.22, 0.7], ['G6', 0.33, 0.6]].forEach(([note, offset, duration]) => {
-          playLead(note, now + offset, duration, 0.055, fxBus);
+          playLead(note, now + offset, duration, 0.055);
         });
       } else if (kind === 'wish') {
         [['C5', 0, 0.6], ['E5', 0.1, 0.6], ['G5', 0.2, 0.7], ['C6', 0.32, 0.85], ['E6', 0.46, 0.9], ['G6', 0.62, 1.2]].forEach(([note, offset, duration]) => {
-          playLead(note, now + offset, duration, 0.075, fxBus);
+          playLead(note, now + offset, duration, 0.075);
         });
       } else if (kind === 'blow') {
         playNoise(now, 0.62, 0.11);
       }
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!ctx) return;
-      if (document.hidden) {
-        clearTimer();
-      } else if (enabled) {
-        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        startMusic();
-      }
-    });
-
     return { supported, setEnabled, sfx };
   })();
 
   /* ------------------------------------------------------------------------
-     Sound toggle
+     Music: a classic public-domain piano rendition of "Happy Birthday to You"
+     ------------------------------------------------------------------------ */
+
+  const music = (() => {
+    const el = $('#birthdayMusic');
+    const supported = Boolean(el);
+    const VOLUME = 0.76;
+    let fadeTimer = 0;
+    let pauseTimer = 0;
+    let enabled = false;
+
+    function fadeTo(target, ms) {
+      if (!el) return;
+      window.clearInterval(fadeTimer);
+      const from = el.volume;
+      const start = performance.now();
+      fadeTimer = window.setInterval(() => {
+        const p = Math.min(1, (performance.now() - start) / ms);
+        const eased = p * p * (3 - 2 * p);
+        el.volume = clamp(from + (target - from) * eased, 0, 1);
+        if (p >= 1) {
+          window.clearInterval(fadeTimer);
+          fadeTimer = 0;
+        }
+      }, 30);
+    }
+
+    function enable() {
+      if (!el) return Promise.resolve(false);
+      window.clearTimeout(pauseTimer);
+      window.clearInterval(fadeTimer);
+      enabled = true;
+      el.volume = 0;
+      let playPromise;
+      try {
+        playPromise = el.play();
+      } catch (error) {
+        enabled = false;
+        return Promise.resolve(false);
+      }
+      fadeTo(VOLUME, 950);
+      if (playPromise && typeof playPromise.then === 'function') {
+        return playPromise.then(() => true).catch(() => {
+          enabled = false;
+          window.clearInterval(fadeTimer);
+          fadeTimer = 0;
+          return false;
+        });
+      }
+      return Promise.resolve(true);
+    }
+
+    function disable() {
+      if (!el) return;
+      enabled = false;
+      window.clearTimeout(pauseTimer);
+      fadeTo(0, 320);
+      pauseTimer = window.setTimeout(() => {
+        if (!enabled) {
+          el.pause();
+          el.volume = VOLUME;
+        }
+      }, 360);
+    }
+
+    if (el) {
+      el.addEventListener('error', () => {
+        enabled = false;
+      });
+    }
+
+    return { supported, enable, disable };
+  })();
+
+  /* ------------------------------------------------------------------------
+     Sound toggle: one switch for the song and the little interaction bells
      ------------------------------------------------------------------------ */
 
   let soundOn = false;
+  let soundRequest = 0;
+
+  function renderSoundState() {
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+  }
 
   function applySound(on, announce = true) {
-    if (!audio.supported) {
-      if (announce) toast('这个浏览器暂时播放不了声音，不过祝福一样有效');
-      return false;
+    soundRequest += 1;
+    const requestId = soundRequest;
+
+    if (on) {
+      if (!music.supported && !audio.supported) {
+        if (announce) toast('这个浏览器暂时播放不了声音，不过祝福一样有效');
+        return false;
+      }
+
+      const bellsOk = audio.setEnabled(true);
+
+      if (music.supported) {
+        soundOn = true;
+        renderSoundState();
+        if (announce) toast('生日快乐歌响起了');
+        music.enable().then((ok) => {
+          if (requestId !== soundRequest) return;
+          if (!ok) {
+            soundOn = false;
+            renderSoundState();
+            audio.setEnabled(false);
+            toast('音乐没有加载出来，刷新页面再试一次');
+          }
+        });
+        return true;
+      }
+
+      if (!bellsOk) {
+        if (announce) toast('这个浏览器暂时播放不了声音，不过祝福一样有效');
+        return false;
+      }
+
+      soundOn = true;
+      renderSoundState();
+      if (announce) toast('生日快乐歌响起了');
+      return true;
     }
-    const ok = audio.setEnabled(on);
-    if (!ok) return false;
-    soundOn = Boolean(on);
-    soundToggle.setAttribute('aria-pressed', String(soundOn));
-    if (announce) toast(soundOn ? '音乐已经响起' : '安静下来了');
+
+    soundOn = false;
+    renderSoundState();
+    music.disable();
+    audio.setEnabled(false);
+    if (announce) toast('安静下来了');
     return true;
   }
 
-  if (!audio.supported) {
+  if (!music.supported && !audio.supported) {
     soundToggle.disabled = true;
     soundToggle.title = '当前浏览器不支持网页音频';
   }

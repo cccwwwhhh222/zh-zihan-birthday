@@ -8,7 +8,7 @@
 
 ## 可以做些什么
 
-- **推门入场**：点一下「点亮这个夜晚」，雪夜亮起，音乐盒响起。
+- **推门入场**：点一下「点亮这个夜晚」，雪夜亮起，经典《生日快乐》钢琴曲响起。
 - **拆礼物**：树下有三份礼物，每一份都藏着一小段生日祝福。
 - **吹蜡烛许愿**：点「吹蜡烛」，或者点麦克风按钮、对着麦克风吹气。蜡烛熄灭后会有烟花和彩纸，并弹出生日祝福。
 - **点亮圣诞树**：点树顶的星星或整棵圣诞树，让彩灯快闪一轮。
@@ -18,8 +18,8 @@
 
 ## 技术说明
 
-- 只有一个 `index.html`，CSS、JavaScript、SVG 插画和 Web Audio 音乐全部内联，**没有第三方依赖，也没有外部图片或音频请求**，下载后双击也能打开（麦克风在 `file://` 下可能不可用，用本地服务器或 HTTPS 即可）。
-- 页面插画均为内联手绘 SVG；雪花、星星、烟花与彩纸由 Canvas 实时绘制；背景音乐是用 Web Audio 合成的音乐盒版《Jingle Bells》串烧《生日快乐》。
+- 网页由 `index.html` 和一个本地音乐文件 `assets/happy-birthday.mp3` 组成；CSS、JavaScript、SVG 插画均内联，**没有第三方依赖，也没有外部网络请求**。下载整个文件夹后双击 `index.html` 也能打开（麦克风在 `file://` 下可能不可用，用本地服务器或 HTTPS 即可）。
+- 页面插画均为内联手绘 SVG；雪花、星星、烟花与彩纸由 Canvas 实时绘制；背景音乐是公有领域的《生日快乐》钢琴录音，循环播放。拆礼物、点圣诞树等交互的小铃铛音效由 Web Audio 合成。
 - 麦克风吹蜡烛需要浏览器授权，并且只在 `https://` 或 `localhost` 下可用；不授权也没关系，直接点「吹蜡烛」同样能完成许愿。
 - 适配了 `prefers-reduced-motion`（减少动态效果），对话框使用原生 `<dialog>`，入场遮罩打开前页面主体保持 `inert`。
 
@@ -32,7 +32,7 @@ python -m http.server 8787 --directory zh-zihan-birthday
 
 ## 想改成自己的话
 
-所有内容都在 `zh-zihan-birthday/index.html` 里，用编辑器搜索即可：
+文案、样式与交互都在 `zh-zihan-birthday/index.html` 里，用编辑器搜索即可：
 
 | 想改什么 | 搜索关键词 |
 | --- | --- |
@@ -40,9 +40,14 @@ python -m http.server 8787 --directory zh-zihan-birthday
 | 三份礼物的标题与祝福 | `const GIFTS = [` |
 | 生日信正文与落款 | `id="letterDialog"` |
 | 生日祝福弹窗文案 | `id="wishDialog"` |
-| 音乐旋律 | `function buildPiece()` |
+| 背景音乐 | 替换 `assets/happy-birthday.mp3` |
 
-`assets/preview.png` 是 README 预览图，`assets/og-cover.png` 是分享到社交平台时的封面图；两者都不参与页面运行。
+`assets/preview.png` 是 README 预览图，`assets/og-cover.png` 是分享到社交平台时的封面图；两者都不参与页面运行。`assets/happy-birthday.mp3` 是页面使用的背景音乐。
+
+## 音乐来源与授权
+
+- 原文件：[Happy Birthday to You.ogg](https://commons.wikimedia.org/wiki/File:Happy_Birthday_to_You.ogg)，Pracchia-78 演奏的钢琴版，作者已将该录音贡献至公有领域（public domain）。
+- 页面使用的是它的 MP3 转码版本，裁剪了开头约 3 秒、结尾约 3 秒的静音，并稍微降低了音量。想调背景音乐音量，可在 `index.html` 里搜索 `const VOLUME = 0.76`。
 
 ## 发布
 
