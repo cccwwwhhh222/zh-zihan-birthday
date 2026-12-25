@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#051419">
   <meta name="color-scheme" content="dark">
-  <title>圣诞快乐，生日快乐 · 致周子涵</title>
-  <meta name="description" content="给周子涵的圣诞生日互动网页：雪夜、圣诞树、礼物、蜡烛、烟花，还有一封写给你的信。">
+  <title>圣诞快乐，生日快乐 · 致战神大人</title>
+  <meta name="description" content="给战神大人的圣诞生日互动网页：雪夜、圣诞树、礼物、蜡烛、烟花，还有一封写给你的信。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="圣诞快乐，生日快乐 · 致周子涵">
-  <meta property="og:description" content="今晚的雪只为你下。拆礼物、吹蜡烛、点亮圣诞树，收下这份圣诞生日祝福。">
+  <meta property="og:title" content="圣诞快乐，生日快乐 · 致战神大人">
+  <meta property="og:description" content="今晚的雪只为你下。战神大人，拆礼物、吹蜡烛、点亮圣诞树，收下这份圣诞生日祝福。">
   <meta property="og:image" content="https://cccwwwhhh222.github.io/zh-zihan-birthday/assets/og-cover.png">
   <meta property="og:url" content="https://cccwwwhhh222.github.io/zh-zihan-birthday/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="圣诞快乐，生日快乐 · 致周子涵">
-  <meta name="twitter:description" content="今晚的雪只为你下。拆礼物、吹蜡烛、点亮圣诞树，收下这份圣诞生日祝福。">
+  <meta name="twitter:title" content="圣诞快乐，生日快乐 · 致战神大人">
+  <meta name="twitter:description" content="今晚的雪只为你下。战神大人，拆礼物、吹蜡烛、点亮圣诞树，收下这份圣诞生日祝福。">
   <meta name="twitter:image" content="https://cccwwwhhh222.github.io/zh-zihan-birthday/assets/og-cover.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081e26'/%3E%3Cpath d='M32 9l6.7 14.7L54 26 43 36l3 15.5L32 43.8 18 51.5l3-15.5L10 26l15.3-2.3z' fill='%23f2d39b'/%3E%3C/svg%3E">
   <style>
@@ -402,17 +402,20 @@ button {
 }
 
 .hero h1 .hero__line--gold {
+  margin-top: 0.04em;
   color: var(--gold-bright);
   background: linear-gradient(105deg, #f9e8c6 0%, #eac58e 42%, #d2a262 74%, #f0d3a5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  font-size: 0.76em;
+  letter-spacing: 0.05em;
   text-shadow: none;
 }
 
 .hero h1 em {
   font-style: normal;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
 }
 
 .hero__lead {
@@ -1947,9 +1950,9 @@ dialog.modal[open] .modal__card {
   margin: 0;
   color: #fbf3e5;
   font-family: var(--serif);
-  font-size: clamp(32px, 4.4vw, 46px);
+  font-size: clamp(25px, 7.5vw, 44px);
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   line-height: 1.3;
 }
 
@@ -2219,7 +2222,7 @@ dialog.modal[open] .modal__card {
   }
 
   .letter {
-    padding: 30px 24px 30px;
+    padding: 26px 24px 26px;
   }
 
   .letter__head {
@@ -2233,13 +2236,28 @@ dialog.modal[open] .modal__card {
     font-size: 23px;
   }
 
+  .letter__rule {
+    margin: 18px 0;
+  }
+
   .letter__body {
-    font-size: 15px;
-    line-height: 2;
+    font-size: 14.8px;
+    line-height: 1.9;
+  }
+
+  .letter__body p {
+    margin-bottom: 0.78em;
   }
 
   .letter__sign {
+    margin-top: 22px;
     font-size: 14.5px;
+  }
+
+  .letter__ps {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 12.5px;
   }
 
   .gift-card {
@@ -2405,14 +2423,36 @@ dialog.modal[open] .modal__card {
   }
 }
 
+@media (max-width: 400px) {
+  .brand__date {
+    display: none;
+  }
+}
+
 @media (max-width: 370px) {
   .brand {
     font-size: 10px;
     letter-spacing: 0.14em;
   }
 
-  .brand__date {
-    display: none;
+  .letter__head {
+    gap: 12px;
+    padding-right: 30px;
+  }
+
+  .letter .seal {
+    width: 48px;
+    height: 48px;
+    font-size: 21px;
+  }
+
+  .letter h2 {
+    font-size: 24px;
+  }
+
+  .letter__kicker {
+    font-size: 8px;
+    letter-spacing: 0.14em;
   }
 
   .top-btn {
@@ -3679,7 +3719,7 @@ dialog.modal[open] .modal__card {
           </g>
           <g>
             <ellipse cx="160" cy="246" rx="38" ry="17" fill="#fff8ea" stroke="#c99d62" stroke-width="2" opacity=".96"/>
-            <text x="160" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" letter-spacing="3.2" fill="#8a5e35">ZIHAN</text>
+            <text x="160" y="246" text-anchor="middle" font-family="Songti SC, STSong, SimSun, serif" font-size="12.5" letter-spacing="2.2" fill="#8a5e35">战神大人</text>
             <text x="160" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.2" letter-spacing="2.2" fill="#b08a5a">HAPPY BIRTHDAY</text>
           </g>
           <!-- top tier -->
@@ -3759,14 +3799,14 @@ dialog.modal[open] .modal__card {
     </div>
 
     <header class="topbar">
-      <div class="brand" aria-label="ZIHAN · 12.25">
+      <div class="brand" aria-label="ZHANSHEN · 12.25">
         <svg aria-hidden="true" focusable="false"><use href="#icon-sparkle"/></svg>
-        <span>ZIHAN</span>
+        <span>ZHANSHEN</span>
         <span class="brand__date">· 12.25</span>
       </div>
       <div class="top-actions">
         <span class="top-date" aria-hidden="true">One winter night</span>
-        <button class="top-btn top-btn--letter js-open-letter" id="topLetter" type="button" aria-label="读写给周子涵的生日信">
+        <button class="top-btn top-btn--letter js-open-letter" id="topLetter" type="button" aria-label="读写给战神大人的生日信">
           <svg aria-hidden="true" focusable="false"><use href="#icon-envelope"/></svg>
           <span>生日信</span>
         </button>
@@ -3781,7 +3821,7 @@ dialog.modal[open] .modal__card {
       <p class="eyebrow">Merry Christmas &amp; Happy Birthday</p>
       <h1 id="heroTitle">
         <span>圣诞快乐</span>
-        <span class="hero__line--gold">生日快乐，<em>子涵</em></span>
+        <span class="hero__line--gold">生日快乐，<em>战神大人</em></span>
       </h1>
       <p class="hero__lead">雪落在圣诞树上，也落在你的新一岁里。<br>今晚的烛光和礼物，都为你准备。</p>
       <div class="hero__actions">
@@ -3796,7 +3836,7 @@ dialog.modal[open] .modal__card {
       </div>
     </section>
 
-    <p class="footnote" aria-hidden="true">A little Christmas birthday · For Zihan</p>
+    <p class="footnote" aria-hidden="true">A little Christmas birthday · For Zhanshen</p>
     <button class="scroll-cue" id="scrollCue" type="button" aria-label="向下滑动，查看圣诞树、礼物和生日蛋糕">
       <span>向下滑，去圣诞树下</span>
       <svg aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg>
@@ -3805,7 +3845,7 @@ dialog.modal[open] .modal__card {
 
   <section class="entry" id="entry" role="dialog" aria-modal="true" aria-labelledby="entryTitle" aria-describedby="entrySub">
     <div class="entry__meta" aria-hidden="true">
-      <span>For Zihan</span>
+      <span>For Zhanshen</span>
       <span>December 25 · Christmas</span>
     </div>
     <div class="entry__inner">
@@ -3815,7 +3855,7 @@ dialog.modal[open] .modal__card {
       </div>
       <p class="entry__eyebrow">A Christmas Birthday · 12.25</p>
       <h2 class="entry__title" id="entryTitle">今晚的雪，<br><em>只为你下</em></h2>
-      <p class="entry__sub" id="entrySub">周子涵，圣诞快乐，生日快乐。</p>
+      <p class="entry__sub" id="entrySub">战神大人，圣诞快乐，生日快乐。</p>
       <button class="entry__cta" id="enterButton" type="button" autofocus>
         <svg aria-hidden="true" focusable="false"><use href="#icon-star"/></svg>
         <span>点亮这个夜晚</span>
@@ -3832,15 +3872,15 @@ dialog.modal[open] .modal__card {
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-x"/></svg>
       </button>
       <div class="letter__head">
-        <div class="seal" aria-hidden="true">涵</div>
+        <div class="seal" aria-hidden="true">战</div>
         <div>
-          <p class="letter__kicker">A letter for Zihan · 12.25</p>
-          <h2 id="letterTitle">写给周子涵</h2>
+          <p class="letter__kicker">A letter for Zhanshen</p>
+          <h2 id="letterTitle">写给战神大人</h2>
         </div>
       </div>
       <div class="letter__rule" aria-hidden="true">✦</div>
       <div class="letter__body">
-        <p class="letter__salute">子涵：</p>
+        <p class="letter__salute">战神大人：</p>
         <p>圣诞快乐，生日快乐。</p>
         <p>十二月二十五日是一个很贪心的日子，它把圣诞的钟声和你的生日放在了一起。于是每年到了这一天，连空气都比平时更值得期待一点。</p>
         <p>愿你新的一岁，心里始终有一盏灯。累了可以停下来，不必时时刻刻都勇敢；想做的事慢慢去做，想见的人认真去见。愿你被这个世界温柔以待，也永远保有让自己快乐的能力。</p>
@@ -3859,7 +3899,7 @@ dialog.modal[open] .modal__card {
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-x"/></svg>
       </button>
       <div class="gift-card__icon" id="giftIcon" aria-hidden="true"></div>
-      <p class="gift-card__kicker" id="giftKicker">Gift 01 · For Zihan</p>
+      <p class="gift-card__kicker" id="giftKicker">Gift 01 · For Zhanshen</p>
       <h2 id="giftTitle">第一份礼物</h2>
       <div class="gift-card__rule" aria-hidden="true">✦</div>
       <div class="gift-card__body" id="giftBody"></div>
@@ -3878,7 +3918,7 @@ dialog.modal[open] .modal__card {
         <svg class="icon" focusable="false"><use href="#icon-star"/></svg>
       </div>
       <p class="wish-card__kicker">Make a wish · 12.25</p>
-      <h2 id="wishTitle">生日快乐，子涵</h2>
+      <h2 id="wishTitle">生日快乐，战神大人</h2>
       <p class="wish-card__sub">愿望，已经交给今晚的星星</p>
       <p class="wish-card__text">烛光灭下去的那一刻，烟花替夜空说了声“生日快乐”。愿你刚才许下的愿望，被认真听见，也被慢慢实现。</p>
       <div class="wish-card__actions">
@@ -3891,7 +3931,7 @@ dialog.modal[open] .modal__card {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <noscript>
-    <p style="position:fixed;left:0;right:0;bottom:20px;z-index:200;margin:0;text-align:center;color:#f4e8d5;font-size:13px;">这个页面需要 JavaScript 才能点礼物、吹蜡烛；当前请先收下这句：子涵，圣诞快乐，生日快乐。</p>
+    <p style="position:fixed;left:0;right:0;bottom:20px;z-index:200;margin:0;text-align:center;color:#f4e8d5;font-size:13px;">这个页面需要 JavaScript 才能点礼物、吹蜡烛；当前请先收下这句：战神大人，圣诞快乐，生日快乐。</p>
   </noscript>
 
   <script>
@@ -4926,7 +4966,7 @@ dialog.modal[open] .modal__card {
       primaryBtn.dataset.action = 'letter';
       const use = primaryBtn.querySelector('use');
       if (use) use.setAttribute('href', '#icon-envelope');
-      primaryBtn.setAttribute('aria-label', '读取给周子涵的生日信');
+      primaryBtn.setAttribute('aria-label', '读取给战神大人的生日信');
     } else {
       primaryLabel.textContent = '拆一份礼物';
       primaryBtn.dataset.action = 'gift';
@@ -5112,7 +5152,7 @@ dialog.modal[open] .modal__card {
       micBtn.disabled = true;
       audio.sfx('wish');
       night.celebrate();
-      toast('生日快乐，子涵！');
+      toast('生日快乐，战神大人！');
       window.clearTimeout(wishTimer);
       wishTimer = window.setTimeout(() => {
         if (candlesOut) openDialog(wishDialog);

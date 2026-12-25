@@ -1,6 +1,6 @@
-# 圣诞快乐，生日快乐 · 致周子涵
+# 圣诞快乐，生日快乐 · 致战神大人
 
-一个送给周子涵的圣诞生日互动网页：雪夜、圣诞树、礼物、蜡烛、烟花，还有一封只写给你的信。
+一个送给战神大人的圣诞生日互动网页：雪夜、圣诞树、礼物、蜡烛、烟花，还有一封只写给你的信。页面里的 `ZHANSHEN` / `Zhanshen` 是「战神大人」的拼音标识。
 
 **在线打开：** https://cccwwwhhh222.github.io/zh-zihan-birthday/
 
@@ -36,7 +36,7 @@ python -m http.server 8787 --directory zh-zihan-birthday
 
 | 想改什么 | 搜索关键词 |
 | --- | --- |
-| 收件人名字、标题、副标题 | `周子涵` / `子涵` / `hero__lead` |
+| 收件人名字、标题、副标题 | `战神大人` / `hero__lead` |
 | 三份礼物的标题与祝福 | `const GIFTS = [` |
 | 生日信正文与落款 | `id="letterDialog"` |
 | 生日祝福弹窗文案 | `id="wishDialog"` |
