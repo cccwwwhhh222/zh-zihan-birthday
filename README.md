@@ -54,6 +54,10 @@
 - 支持 `prefers-reduced-motion`：开启后页面会减少动画、烟花和彩纸，只保留核心交互。
 - 页面不收集任何数据，也不使用 Cookie 或第三方统计。
 
+## 发布
+
+仓库使用 GitHub Pages 从 `main` 分支根目录发布，没有构建步骤。修改 `index.html`（或替换 `assets/` 里的素材）并推送到 `main` 后，Pages 会自动更新。
+
 ## 想改成自己的话
 
 页面是单个 `index.html`，用编辑器打开后搜索下面的关键词即可：
